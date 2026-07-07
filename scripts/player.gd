@@ -2,11 +2,13 @@ class_name Player
 extends RigidBody2D
 
 signal game_started
+signal dead
+signal scored
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var started := false
-
+var is_alive := true
 var flap_force := -340.0
 var flap_angular_force := -8.0
 
@@ -18,7 +20,7 @@ func _ready() -> void:
 	set_gravity_scale(0.0)
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("flap"):
+	if Input.is_action_just_pressed("flap") and is_alive:
 		#print("flap clicked!")
 		if !started:
 			start_game()
@@ -46,3 +48,12 @@ func flap() -> void:
 	angular_velocity = flap_angular_force
 	animation_player.play("flap")
 		
+		
+func die() -> void:
+	if is_alive:
+		is_alive = false
+		dead.emit()
+
+func score_point() -> void:
+	if is_alive:
+		scored.emit()

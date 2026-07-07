@@ -14,7 +14,7 @@ size = Vector2(72, 477)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oy3q"]
 size = Vector2(20, 118)
 
-[node name="Obstacle" type="CharacterBody2D" unique_id=667400741]
+[node name="Obstacle" type="CharacterBody2D" unique_id=667400741 groups=["obstacles"]]
 script = ExtResource("1_drdry")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495910738]
