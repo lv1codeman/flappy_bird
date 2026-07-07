@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://demw786q0cs8c"]
+
+[ext_resource type="Script" uid="uid://ekdp8icew112" path="res://scripts/game.gd" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://f8gt4o8b3gye" path="res://assets/textures/background.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://byggmppaetuj3" path="res://scenes/hud.tscn" id="2_p57ef"]
+[ext_resource type="PackedScene" uid="uid://mlbsisqd3pbl" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://c51ccwmlsqsv7" path="res://scenes/ground.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://fstkrrmp0lx7" path="res://scenes/obstacle_spwaner.tscn" id="3_p57ef"]
+
+[node name="Game" type="Node2D" unique_id=458580779]
+script = ExtResource("1_iywne")
+
+[node name="HUD" parent="." unique_id=2143649925 instance=ExtResource("2_p57ef")]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2053368194]
+texture = ExtResource("1_uwrxv")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="ObstacleSpwaner" parent="." unique_id=1531528697 instance=ExtResource("3_p57ef")]
+position = Vector2(700, 400)
+
+[node name="Ground" parent="." unique_id=1349446374 instance=ExtResource("3_lnu2h")]
+position = Vector2(0, 685)
+
+[node name="Player" parent="." unique_id=141967054 instance=ExtResource("2_yqjtg")]
+position = Vector2(65, 394)
+
+[connection signal="dead" from="Player" to="." method="_on_player_dead"]
+[connection signal="game_started" from="Player" to="." method="_on_player_game_started"]
+[connection signal="scored" from="Player" to="." method="_on_player_scored"]

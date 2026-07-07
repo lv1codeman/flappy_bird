@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c0fmdd23eky2f" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://b6raus22vappr" path="res://assets/textures/bird.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://du3n2mmfbdprf" path="res://assets/audio/wing.wav" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://cdhimh7ls3axb" path="res://assets/audio/hit.wav" id="4_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://cd0wynmqwj741" path="res://assets/audio/point.wav" id="5_tuyoq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 radius = 19.0
@@ -115,3 +118,12 @@ shape = SubResource("CircleShape2D_g2els")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1269011246]
 libraries/ = SubResource("AnimationLibrary_dqkch")
 autoplay = &"idle"
+
+[node name="FlapSound" type="AudioStreamPlayer" parent="." unique_id=969199801]
+stream = ExtResource("3_qhqgy")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1355666086]
+stream = ExtResource("4_qlg0r")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=1249146893]
+stream = ExtResource("5_tuyoq")
