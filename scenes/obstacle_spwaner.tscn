@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://fstkrrmp0lx7"]
+
+[ext_resource type="Script" uid="uid://ygneppdb6vex" path="res://scripts/obstacle_spwaner.gd" id="1_p60mr"]
+
+[node name="ObstacleSpwaner" type="Node2D" unique_id=1531528697]
+script = ExtResource("1_p60mr")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1816483413]
+wait_time = 1.5
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

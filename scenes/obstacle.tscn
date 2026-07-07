@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cepkfrlrjbwpk"]
+
+[ext_resource type="Script" uid="uid://2aq6oc4gne17" path="res://scripts/obstacle.gd" id="1_drdry"]
+[ext_resource type="Texture2D" uid="uid://bpniq7ee3cu75" path="res://assets/textures/pipe.png" id="2_cjuko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh7k1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
+size = Vector2(72, 1702.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4xvc"]
+size = Vector2(72, 477)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5oy3q"]
+size = Vector2(20, 118)
+
+[node name="Obstacle" type="CharacterBody2D" unique_id=667400741]
+script = ExtResource("1_drdry")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495910738]
+shape = SubResource("RectangleShape2D_sh7k1")
+disabled = true
+
+[node name="PipeTop" type="Area2D" parent="." unique_id=2074496480]
+position = Vector2(0, -300)
+
+[node name="Sprite2D" type="Sprite2D" parent="PipeTop" unique_id=62319203]
+texture = ExtResource("2_cjuko")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PipeTop" unique_id=663644052]
+position = Vector2(0, -615.75)
+shape = SubResource("RectangleShape2D_drdry")
+
+[node name="PipeBottom" type="Area2D" parent="." unique_id=651590099]
+position = Vector2(0, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="PipeBottom" unique_id=1430110369]
+texture = ExtResource("2_cjuko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PipeBottom" unique_id=1116555676]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_i4xvc")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1397072187]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=1009886510]
+position = Vector2(29, 0)
+shape = SubResource("RectangleShape2D_5oy3q")
+
+[connection signal="body_entered" from="PipeTop" to="." method="_on_pipe_body_entered"]
+[connection signal="body_entered" from="PipeBottom" to="." method="_on_pipe_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]

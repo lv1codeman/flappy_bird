@@ -1,9 +1,18 @@
+class_name Player
 extends RigidBody2D
 
+signal game_started
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var started := false
+
+var flap_force := -340.0
+var flap_angular_force := -8.0
+
+var maximum_rotation_up := -30.0
+var maximum_rotation_down := 90.0
+var falling_angular_velocity = 5.0
 
 func _ready() -> void:
 	set_gravity_scale(0.0)
@@ -14,9 +23,14 @@ func _physics_process(_delta: float) -> void:
 		if !started:
 			start_game()
 		flap()
+		
+	if rotation_degrees <= maximum_rotation_up:
+		rotation_degrees = maximum_rotation_up
+		angular_velocity = 0.0
+		
 	if linear_velocity.y > 0.0:
-		if rotation_degrees <= 90.0:
-			angular_velocity = 5.0
+		if rotation_degrees <= maximum_rotation_down:
+			angular_velocity = falling_angular_velocity
 		else:
 			angular_velocity = 0.0
 			
@@ -24,8 +38,11 @@ func _physics_process(_delta: float) -> void:
 func start_game() -> void:
 	started = true
 	gravity_scale = 1.0
+	game_started.emit()
 
 
 func flap() -> void:
+	linear_velocity.y = flap_force
+	angular_velocity = flap_angular_force
 	animation_player.play("flap")
 		
